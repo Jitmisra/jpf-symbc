@@ -57,6 +57,9 @@ public class FADD extends gov.nasa.jpf.jvm.bytecode.FADD {
 			result = new FPBinaryExpression(
 				fpV2, Operator.PLUS, new FPConstant(v1, FPFormat.FLOAT32));
 		}
+		if (result != null && SymbolicInstructionFactory.debugMode) {
+			System.out.println("[DEBUG] Created IEEE 754 FP Expression: " + result.stringPC());
+		}
 		sf.setOperandAttr(result);
 	} else {
 		// Legacy mode: build RealExpression (backward compatible)

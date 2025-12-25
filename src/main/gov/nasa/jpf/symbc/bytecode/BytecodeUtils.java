@@ -32,6 +32,8 @@ import gov.nasa.jpf.symbc.numeric.PathCondition;
 import gov.nasa.jpf.symbc.numeric.PreCondition;
 import gov.nasa.jpf.symbc.numeric.RealExpression;
 import gov.nasa.jpf.symbc.numeric.SymbolicInteger;
+import gov.nasa.jpf.symbc.SymbolicInstructionFactory;
+import gov.nasa.jpf.symbc.numeric.SymbolicFloat;
 import gov.nasa.jpf.symbc.numeric.SymbolicReal;
 import gov.nasa.jpf.symbc.string.StringExpression;
 import gov.nasa.jpf.symbc.string.StringSymbolic;
@@ -324,8 +326,17 @@ public class BytecodeUtils {
                         outputString = outputString.concat(" " + sym_v + ",");
                     } else if (argTypes[j].equalsIgnoreCase("float") || argTypes[j].equalsIgnoreCase("double")) {
                         String varname = varName(name, VarType.REAL);
-                        RealExpression sym_v = new SymbolicReal(varname, MinMax.getVarMinDouble(varname),
+                        Expression sym_v;
+                        if (SymbolicInstructionFactory.fp) {
+                            if (argTypes[j].equalsIgnoreCase("float")) {
+                                sym_v = new SymbolicFloat(varname, (float)MinMax.getVarMinDouble(varname), (float)MinMax.getVarMaxDouble(varname));
+                            } else {
+                                sym_v = new SymbolicDouble(varname, MinMax.getVarMinDouble(varname), MinMax.getVarMaxDouble(varname));
+                            }
+                        } else {
+                            sym_v = new SymbolicReal(varname, MinMax.getVarMinDouble(varname),
                                 MinMax.getVarMaxDouble(varname));
+                        }
                         expressionMap.put(name, sym_v);
                         sf.setOperandAttr(stackIdx, sym_v);
                         outputString = outputString.concat(" " + sym_v + ",");

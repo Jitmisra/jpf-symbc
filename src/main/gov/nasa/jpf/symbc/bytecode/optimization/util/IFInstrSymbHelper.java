@@ -29,6 +29,7 @@ import gov.nasa.jpf.symbc.numeric.IntegerExpression;
 import gov.nasa.jpf.symbc.numeric.PCChoiceGenerator;
 import gov.nasa.jpf.symbc.numeric.PathCondition;
 import gov.nasa.jpf.symbc.numeric.RealExpression;
+import gov.nasa.jpf.symbc.numeric.Expression;
 import gov.nasa.jpf.vm.ChoiceGenerator;
 import gov.nasa.jpf.vm.Instruction;
 import gov.nasa.jpf.vm.ThreadInfo;
@@ -179,8 +180,8 @@ public class IFInstrSymbHelper {
 	
 	public static Instruction getNextInstructionAndSetPCChoiceFloat(ThreadInfo ti, 
 																   Instruction instr, 
-																   RealExpression sym_v1,
-																   RealExpression sym_v2,
+																   Expression sym_v1,
+																   Expression sym_v2,
 																   Comparator firstComparator,
 																   Comparator secondComparator,
 																   Comparator thirdComparator) {
@@ -320,8 +321,8 @@ public class IFInstrSymbHelper {
 	
 	public static Instruction getNextInstructionAndSetPCChoiceDouble(ThreadInfo ti, 
 															   Instruction instr, 
-															   RealExpression sym_v1,
-															   RealExpression sym_v2,
+															   Expression sym_v1,
+															   Expression sym_v2,
 															   Comparator firstComparator,
 															   Comparator secondComparator,
 															   Comparator thirdComparator) {

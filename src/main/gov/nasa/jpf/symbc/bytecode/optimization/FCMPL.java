@@ -27,6 +27,8 @@ import gov.nasa.jpf.vm.ChoiceGenerator;
 import gov.nasa.jpf.vm.Instruction;
 import gov.nasa.jpf.vm.StackFrame;
 import gov.nasa.jpf.vm.ThreadInfo;
+import gov.nasa.jpf.symbc.numeric.Expression;
+import gov.nasa.jpf.symbc.bytecode.BytecodeUtils;
 import gov.nasa.jpf.vm.Types;
 
 /**
@@ -38,8 +40,8 @@ public class FCMPL extends gov.nasa.jpf.jvm.bytecode.FCMPL {
 	public Instruction execute(ThreadInfo th) {
 		StackFrame sf = th.getModifiableTopFrame();
 
-		RealExpression sym_v1 = (RealExpression) sf.getOperandAttr(0);
-		RealExpression sym_v2 = (RealExpression) sf.getOperandAttr(1);
+		Expression sym_v1 = (Expression) sf.getOperandAttr(0);
+		Expression sym_v2 = (Expression) sf.getOperandAttr(1);
 
 		if (sym_v1 == null && sym_v2 == null) { // both conditions are concrete
 			return super.execute(th);

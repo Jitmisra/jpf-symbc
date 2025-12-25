@@ -170,6 +170,8 @@ public class PathCondition implements Comparable<PathCondition> {
             _addDet(c, (IntegerExpression) l, (IntegerExpression) r);
         else if (l instanceof RealExpression && r instanceof RealExpression)
             _addDet(c, (RealExpression) l, (RealExpression) r);
+        else if (l instanceof FPExpression && r instanceof FPExpression)
+            _addDet(c, (FPExpression) l, (FPExpression) r);
         else
             throw new RuntimeException(
                     "## Error: _addDet (type incompatibility real/integer) " + c + " " + l + " " + r);
@@ -212,6 +214,24 @@ public class PathCondition implements Comparable<PathCondition> {
         _addDet(c, new RealConstant(l), r);
     }
 
+    public void _addDet(Comparator c, Expression l, double r) {
+        if (l instanceof RealExpression)
+            _addDet(c, (RealExpression) l, r);
+        else if (l instanceof FPExpression)
+            _addDet(c, (FPExpression) l, r);
+        else
+            throw new RuntimeException("## Error: _addDet (Expression/double) " + c + " " + l + " " + r);
+    }
+
+    public void _addDet(Comparator c, double l, Expression r) {
+        if (r instanceof RealExpression)
+            _addDet(c, l, (RealExpression) r);
+        else if (r instanceof FPExpression)
+            _addDet(c, l, (FPExpression) r);
+        else
+            throw new RuntimeException("## Error: _addDet (double/Expression) " + c + " " + l + " " + r);
+    }
+
     public void _addDet(Comparator c, RealExpression l, RealExpression r) {
         Constraint t;
 
@@ -245,6 +265,24 @@ public class PathCondition implements Comparable<PathCondition> {
 
         prependUnlessRepeated(t);
 
+    }
+
+    // Constraints on FPExpressions
+    public void _addDet(Comparator c, FPExpression l, double r) {
+        flagSolved = false;
+        _addDet(c, l, new FPConstant(r, l.format));
+    }
+
+    public void _addDet(Comparator c, double l, FPExpression r) {
+        flagSolved = false;
+        _addDet(c, new FPConstant(l, r.format), r);
+    }
+
+    public void _addDet(Comparator c, FPExpression l, FPExpression r) {
+        Constraint t;
+        flagSolved = false;
+        t = new FPConstraint(l, c, r);
+        prependUnlessRepeated(t);
     }
 
     /**

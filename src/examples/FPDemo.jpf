@@ -1,0 +1,13 @@
+target = FPDemo
+classpath = ${jpf-symbc}/build/examples
+
+sourcepath = ${jpf-symbc}/src/examples
+
+symbolic.method = FPDemo.test(sym#sym)
+symbolic.fp = true
+symbolic.debug = true
+
+# This listener prints the path condition at the end of each path
+listener = gov.nasa.jpf.symbc.SymbolicListener
+
+vm.insn_factory.class = gov.nasa.jpf.symbc.SymbolicInstructionFactory
