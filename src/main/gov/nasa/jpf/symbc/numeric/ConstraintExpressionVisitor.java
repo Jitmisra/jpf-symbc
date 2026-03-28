@@ -237,6 +237,36 @@ public abstract class ConstraintExpressionVisitor {
 	public void postVisit(SymbolicStringBuilder expr) {
 	}
 
+	/*--- FP EXPRESSION VISITOR ROUTINES (IEEE 754) ---*/
 
+	public void preVisit(FPExpression expr) {
+	}
+
+	public void preVisit(FPBinaryExpression expr) {
+	}
+
+	public void preVisit(FPConstant expr) {
+	}
+
+	public void preVisit(SymbolicFloat expr) {
+	}
+
+	public void preVisit(FPConstraint constraint) {
+	}
+
+	public void postVisit(FPExpression expr) {
+	}
+
+	public void postVisit(FPBinaryExpression expr) {
+	}
+
+	public void postVisit(FPConstant expr) {
+	}
+
+	public void postVisit(SymbolicFloat expr) {
+	}
+
+	public void postVisit(FPConstraint constraint) {
+	}
 
 }
